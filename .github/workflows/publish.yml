@@ -1,0 +1,21 @@
+# Publishes the version in package.json when a tag with the same number is pushed.
+# npm trusts this workflow by its file name, so there is no token to store.
+name: Publish
+on:
+  push:
+    tags: ['[0-9]+.[0-9]+.[0-9]+']
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+      - run: test "$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm publish

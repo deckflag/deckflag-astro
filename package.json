@@ -1,0 +1,25 @@
+{
+  "name": "deckflag-astro",
+  "version": "1.0.1",
+  "description": "Adds the Deckflag live chat to every page of your Astro site and keeps it open during client-side page transitions.",
+  "keywords": ["astro-integration", "withastro", "live-chat", "chat", "chat-widget", "customer-support", "ui"],
+  "homepage": "https://deckflag.com/docs/astro",
+  "bugs": "https://deckflag.com/docs/astro",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deckflag/deckflag-astro.git"
+  },
+  "license": "MIT",
+  "author": "Deckflag <hello@deckflag.com> (https://deckflag.com)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "files": ["index.js", "index.d.ts"],
+  "peerDependencies": {
+    "astro": "^5.0.0 || ^6.0.0 || ^7.0.0"
+  }
+}
